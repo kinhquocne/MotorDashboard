@@ -1,0 +1,623 @@
+[
+    {
+        "id": "flow_telemetry",
+        "type": "tab",
+        "label": "Telemetry Dashboard",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "c98a3ccef41413ed",
+        "type": "tab",
+        "label": "MQTT - Supabase",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "base_telemetry",
+        "type": "ui-base",
+        "name": "Telemetry Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-control",
+            "ui-notification"
+        ],
+        "showPathInSidebar": true,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 5,
+        "showDisconnectNotification": true,
+        "allowInstall": true
+    },
+    {
+        "id": "theme_telemetry",
+        "type": "ui-theme",
+        "name": "Telemetry Theme",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#1976D2",
+            "bgPage": "#f4f6f9",
+            "groupBg": "#ffffff",
+            "groupOutline": "#dce1e8"
+        },
+        "sizes": {
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "8px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "page_telemetry",
+        "type": "ui-page",
+        "name": "Telemetry Dashboard",
+        "ui": "base_telemetry",
+        "path": "/telemetry",
+        "icon": "dashboard",
+        "layout": "grid",
+        "theme": "theme_telemetry",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "group_speed",
+        "type": "ui-group",
+        "name": "Vận hành (YCCB1)",
+        "page": "page_telemetry",
+        "width": "6",
+        "height": "1",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "group_temp",
+        "type": "ui-group",
+        "name": "Nhiệt độ động cơ (YCNC5)",
+        "page": "page_telemetry",
+        "width": "6",
+        "height": "1",
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "group_odo",
+        "type": "ui-group",
+        "name": "Bảo dưỡng (YCNC7)",
+        "page": "page_telemetry",
+        "width": "6",
+        "height": "1",
+        "order": 4,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "group_battery",
+        "type": "ui-group",
+        "name": "Pin / Ắc-quy (YCNC2)",
+        "page": "page_telemetry",
+        "width": "6",
+        "height": "1",
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "93540e1b7956b5e6",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "broker.mqtt-dashboard.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "ui_speed",
+        "type": "ui-gauge",
+        "z": "flow_telemetry",
+        "name": "Đồng hồ tốc độ",
+        "group": "group_speed",
+        "order": 1,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 6,
+        "height": 4,
+        "gtype": "gauge-half",
+        "gstyle": "rounded",
+        "title": "Tốc độ",
+        "alwaysShowTitle": false,
+        "units": "km/h",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#00b500",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "60",
+                "color": "#e6e600",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "90",
+                "color": "#ca3838",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": 120,
+        "sizeThickness": "",
+        "sizeGap": "",
+        "sizeKeyThickness": "",
+        "className": "",
+        "x": 320,
+        "y": 100,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ui_gps",
+        "type": "ui-text",
+        "z": "flow_telemetry",
+        "group": "group_speed",
+        "order": 2,
+        "width": 6,
+        "height": 1,
+        "name": "Vị trí GPS",
+        "label": "Tọa độ GPS:",
+        "format": "{{msg.payload}}",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#333333",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 300,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "ui_temp_chart",
+        "type": "ui-chart",
+        "z": "flow_telemetry",
+        "group": "group_temp",
+        "name": "Lịch sử nhiệt độ",
+        "label": "Nhiệt độ động cơ (°C)",
+        "order": 1,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Thời gian",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Nhiệt độ (°C)",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "property",
+        "ymin": "0",
+        "ymax": "150",
+        "bins": "",
+        "action": "append",
+        "stackSeries": false,
+        "pointRadius": "",
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 6,
+        "className": "",
+        "interpolation": "linear",
+        "x": 320,
+        "y": 220,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ui_odo",
+        "type": "ui-text",
+        "z": "flow_telemetry",
+        "group": "group_odo",
+        "order": 1,
+        "width": 6,
+        "height": 1,
+        "name": "Trạng thái nhớt",
+        "label": "ODO System:",
+        "format": "{{msg.payload}}",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": 18,
+        "color": "#333333",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 320,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "inject_speed_test",
+        "type": "inject",
+        "z": "flow_telemetry",
+        "name": "Test tốc độ 65 km/h",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "once": true,
+        "onceDelay": 1,
+        "payload": "65",
+        "payloadType": "num",
+        "x": 120,
+        "y": 100,
+        "wires": [
+            [
+                "ui_speed"
+            ]
+        ]
+    },
+    {
+        "id": "inject_gps_test",
+        "type": "inject",
+        "z": "flow_telemetry",
+        "name": "Test GPS",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "once": true,
+        "onceDelay": 1,
+        "payload": "10.762622, 106.660172",
+        "payloadType": "str",
+        "x": 120,
+        "y": 160,
+        "wires": [
+            [
+                "ui_gps"
+            ]
+        ]
+    },
+    {
+        "id": "inject_temp_test",
+        "type": "inject",
+        "z": "flow_telemetry",
+        "name": "Test nhiệt độ 85°C",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 2,
+        "topic": "Động cơ",
+        "payload": "85",
+        "payloadType": "num",
+        "x": 120,
+        "y": 220,
+        "wires": [
+            [
+                "ui_temp_chart"
+            ]
+        ]
+    },
+    {
+        "id": "inject_odo_test",
+        "type": "inject",
+        "z": "flow_telemetry",
+        "name": "Test trạng thái nhớt",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 1,
+        "topic": "",
+        "payload": "442044",
+        "payloadType": "str",
+        "x": 120,
+        "y": 280,
+        "wires": [
+            [
+                "ui_odo"
+            ]
+        ]
+    },
+    {
+        "id": "ui_battery",
+        "type": "ui-gauge",
+        "z": "flow_telemetry",
+        "name": "Đồng hồ dung lượng Pin",
+        "group": "group_battery",
+        "order": 1,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 6,
+        "height": 4,
+        "gtype": "gauge-half",
+        "gstyle": "rounded",
+        "title": "Dung lượng Pin / Ắc-quy",
+        "alwaysShowTitle": false,
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#ca3838",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "30",
+                "color": "#e6e600",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "60",
+                "color": "#00b500",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": 100,
+        "sizeThickness": "",
+        "sizeGap": "",
+        "sizeKeyThickness": "",
+        "className": "",
+        "x": 370,
+        "y": 340,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "inject_battery_test",
+        "type": "inject",
+        "z": "flow_telemetry",
+        "name": "Test Pin 85%",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "once": true,
+        "onceDelay": 1,
+        "payload": "85",
+        "payloadType": "num",
+        "x": 110,
+        "y": 340,
+        "wires": [
+            [
+                "ui_battery"
+            ]
+        ]
+    },
+    {
+        "id": "7022dbf6dac19832",
+        "type": "mqtt in",
+        "z": "c98a3ccef41413ed",
+        "name": "",
+        "topic": "motordashboard/24127230/telemetry",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "93540e1b7956b5e6",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 180,
+        "y": 40,
+        "wires": [
+            [
+                "5fa4e497ccc5fa5e",
+                "bd80cdb7cad16a62"
+            ]
+        ]
+    },
+    {
+        "id": "5fa4e497ccc5fa5e",
+        "type": "http request",
+        "z": "c98a3ccef41413ed",
+        "name": "",
+        "method": "POST",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "https://ukpyiogldordljgftctf.supabase.co/rest/v1/telemetry",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [
+            {
+                "keyType": "other",
+                "keyValue": "apikey",
+                "valueType": "other",
+                "valueValue": "sb_publishable_biwmipYzt0Y4Urm_6ACxqQ_8E1URQKS"
+            },
+            {
+                "keyType": "other",
+                "keyValue": "Authorization",
+                "valueType": "other",
+                "valueValue": "Bearer sb_publishable_biwmipYzt0Y4Urm_6ACxqQ_8E1URQKS"
+            },
+            {
+                "keyType": "other",
+                "keyValue": "Content-Type",
+                "valueType": "other",
+                "valueValue": "application/json"
+            },
+            {
+                "keyType": "other",
+                "keyValue": "Prefer",
+                "valueType": "other",
+                "valueValue": "return=minimal"
+            }
+        ],
+        "x": 450,
+        "y": 40,
+        "wires": [
+            [
+                "37a7d9e32b335bc7"
+            ]
+        ]
+    },
+    {
+        "id": "37a7d9e32b335bc7",
+        "type": "debug",
+        "z": "c98a3ccef41413ed",
+        "name": "Debug Supabase",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 650,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "bd80cdb7cad16a62",
+        "type": "debug",
+        "z": "c98a3ccef41413ed",
+        "name": "Debug MQTT",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 460,
+        "y": 120,
+        "wires": []
+    }
+]
