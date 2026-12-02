@@ -227,7 +227,7 @@
         "sizeKeyThickness": "",
         "className": "",
         "x": 320,
-        "y": 100,
+        "y": 40,
         "wires": [
             []
         ]
@@ -253,7 +253,7 @@
         "value": "payload",
         "valueType": "msg",
         "x": 300,
-        "y": 160,
+        "y": 100,
         "wires": []
     },
     {
@@ -311,8 +311,8 @@
         "height": 6,
         "className": "",
         "interpolation": "linear",
-        "x": 320,
-        "y": 220,
+        "x": 400,
+        "y": 160,
         "wires": [
             []
         ]
@@ -337,8 +337,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 320,
-        "y": 280,
+        "x": 340,
+        "y": 260,
         "wires": []
     },
     {
@@ -357,7 +357,7 @@
         "payload": "65",
         "payloadType": "num",
         "x": 120,
-        "y": 100,
+        "y": 40,
         "wires": [
             [
                 "ui_speed"
@@ -380,7 +380,7 @@
         "payload": "10.762622, 106.660172",
         "payloadType": "str",
         "x": 120,
-        "y": 160,
+        "y": 100,
         "wires": [
             [
                 "ui_gps"
@@ -409,11 +409,9 @@
         "payload": "85",
         "payloadType": "num",
         "x": 120,
-        "y": 220,
+        "y": 160,
         "wires": [
-            [
-                "ui_temp_chart"
-            ]
+            []
         ]
     },
     {
@@ -433,8 +431,8 @@
         "topic": "",
         "payload": "442044",
         "payloadType": "str",
-        "x": 120,
-        "y": 280,
+        "x": 130,
+        "y": 260,
         "wires": [
             [
                 "ui_odo"
@@ -486,8 +484,8 @@
         "sizeGap": "",
         "sizeKeyThickness": "",
         "className": "",
-        "x": 370,
-        "y": 340,
+        "x": 360,
+        "y": 320,
         "wires": [
             []
         ]
@@ -507,11 +505,27 @@
         "onceDelay": 1,
         "payload": "85",
         "payloadType": "num",
-        "x": 110,
-        "y": 340,
+        "x": 100,
+        "y": 320,
         "wires": [
             [
                 "ui_battery"
+            ]
+        ]
+    },
+    {
+        "id": "110ece9bf5a0d794",
+        "type": "link in",
+        "z": "flow_telemetry",
+        "name": "link in 1",
+        "links": [
+            "09b78f7a6e731637"
+        ],
+        "x": 195,
+        "y": 200,
+        "wires": [
+            [
+                "ui_temp_chart"
             ]
         ]
     },
@@ -533,7 +547,8 @@
         "wires": [
             [
                 "5fa4e497ccc5fa5e",
-                "bd80cdb7cad16a62"
+                "bd80cdb7cad16a62",
+                "2ff2dee7b5fd993b"
             ]
         ]
     },
@@ -618,6 +633,53 @@
         "statusType": "auto",
         "x": 460,
         "y": 120,
+        "wires": []
+    },
+    {
+        "id": "2ff2dee7b5fd993b",
+        "type": "change",
+        "z": "c98a3ccef41413ed",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.temperature",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "Động cơ",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 120,
+        "y": 200,
+        "wires": [
+            [
+                "09b78f7a6e731637"
+            ]
+        ]
+    },
+    {
+        "id": "09b78f7a6e731637",
+        "type": "link out",
+        "z": "c98a3ccef41413ed",
+        "name": "link out 1",
+        "mode": "link",
+        "links": [
+            "110ece9bf5a0d794"
+        ],
+        "x": 335,
+        "y": 200,
         "wires": []
     }
 ]
