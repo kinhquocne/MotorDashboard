@@ -6,3 +6,5 @@ OneWire
 DallasTemperature
 
 PubSubClient
+
+TinyGPSPlus

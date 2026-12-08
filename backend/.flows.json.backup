@@ -138,19 +138,6 @@
         "tab": ""
     },
     {
-        "id": "group_battery",
-        "type": "ui-group",
-        "name": "Pin / Ắc-quy (YCNC2)",
-        "page": "page_telemetry",
-        "width": "6",
-        "height": "1",
-        "order": 3,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false"
-    },
-    {
         "id": "93540e1b7956b5e6",
         "type": "mqtt-broker",
         "name": "",
@@ -227,7 +214,7 @@
         "sizeKeyThickness": "",
         "className": "",
         "x": 320,
-        "y": 100,
+        "y": 40,
         "wires": [
             []
         ]
@@ -253,7 +240,7 @@
         "value": "payload",
         "valueType": "msg",
         "x": 300,
-        "y": 160,
+        "y": 100,
         "wires": []
     },
     {
@@ -311,8 +298,8 @@
         "height": 6,
         "className": "",
         "interpolation": "linear",
-        "x": 320,
-        "y": 220,
+        "x": 400,
+        "y": 160,
         "wires": [
             []
         ]
@@ -337,8 +324,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 320,
-        "y": 280,
+        "x": 340,
+        "y": 260,
         "wires": []
     },
     {
@@ -357,7 +344,7 @@
         "payload": "65",
         "payloadType": "num",
         "x": 120,
-        "y": 100,
+        "y": 40,
         "wires": [
             [
                 "ui_speed"
@@ -380,7 +367,7 @@
         "payload": "10.762622, 106.660172",
         "payloadType": "str",
         "x": 120,
-        "y": 160,
+        "y": 100,
         "wires": [
             [
                 "ui_gps"
@@ -409,11 +396,9 @@
         "payload": "85",
         "payloadType": "num",
         "x": 120,
-        "y": 220,
+        "y": 160,
         "wires": [
-            [
-                "ui_temp_chart"
-            ]
+            []
         ]
     },
     {
@@ -433,8 +418,8 @@
         "topic": "",
         "payload": "442044",
         "payloadType": "str",
-        "x": 120,
-        "y": 280,
+        "x": 130,
+        "y": 260,
         "wires": [
             [
                 "ui_odo"
@@ -442,76 +427,18 @@
         ]
     },
     {
-        "id": "ui_battery",
-        "type": "ui-gauge",
+        "id": "110ece9bf5a0d794",
+        "type": "link in",
         "z": "flow_telemetry",
-        "name": "Đồng hồ dung lượng Pin",
-        "group": "group_battery",
-        "order": 1,
-        "value": "payload",
-        "valueType": "msg",
-        "width": 6,
-        "height": 4,
-        "gtype": "gauge-half",
-        "gstyle": "rounded",
-        "title": "Dung lượng Pin / Ắc-quy",
-        "alwaysShowTitle": false,
-        "units": "%",
-        "icon": "",
-        "prefix": "",
-        "suffix": "",
-        "segments": [
-            {
-                "from": "0",
-                "color": "#ca3838",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "30",
-                "color": "#e6e600",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "60",
-                "color": "#00b500",
-                "text": "",
-                "textType": "label"
-            }
+        "name": "link in 1",
+        "links": [
+            "09b78f7a6e731637"
         ],
-        "min": 0,
-        "max": 100,
-        "sizeThickness": "",
-        "sizeGap": "",
-        "sizeKeyThickness": "",
-        "className": "",
-        "x": 370,
-        "y": 340,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "inject_battery_test",
-        "type": "inject",
-        "z": "flow_telemetry",
-        "name": "Test Pin 85%",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "",
-        "once": true,
-        "onceDelay": 1,
-        "payload": "85",
-        "payloadType": "num",
-        "x": 110,
-        "y": 340,
+        "x": 195,
+        "y": 200,
         "wires": [
             [
-                "ui_battery"
+                "ui_temp_chart"
             ]
         ]
     },
@@ -533,7 +460,9 @@
         "wires": [
             [
                 "5fa4e497ccc5fa5e",
-                "bd80cdb7cad16a62"
+                "bd80cdb7cad16a62",
+                "2ff2dee7b5fd993b",
+                "19fec8e98e83db35"
             ]
         ]
     },
@@ -618,6 +547,85 @@
         "statusType": "auto",
         "x": 460,
         "y": 120,
+        "wires": []
+    },
+    {
+        "id": "2ff2dee7b5fd993b",
+        "type": "change",
+        "z": "c98a3ccef41413ed",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.temperature",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "Động cơ",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 460,
+        "y": 200,
+        "wires": [
+            [
+                "09b78f7a6e731637"
+            ]
+        ]
+    },
+    {
+        "id": "09b78f7a6e731637",
+        "type": "link out",
+        "z": "c98a3ccef41413ed",
+        "name": "link out 1",
+        "mode": "link",
+        "links": [
+            "110ece9bf5a0d794"
+        ],
+        "x": 625,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "19fec8e98e83db35",
+        "type": "json",
+        "z": "c98a3ccef41413ed",
+        "name": "",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 430,
+        "y": 280,
+        "wires": [
+            [
+                "3511a8ee6b777e26"
+            ]
+        ]
+    },
+    {
+        "id": "3511a8ee6b777e26",
+        "type": "debug",
+        "z": "c98a3ccef41413ed",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 600,
+        "y": 280,
         "wires": []
     }
 ]

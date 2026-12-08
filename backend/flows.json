@@ -138,19 +138,6 @@
         "tab": ""
     },
     {
-        "id": "group_battery",
-        "type": "ui-group",
-        "name": "Pin / Ắc-quy (YCNC2)",
-        "page": "page_telemetry",
-        "width": "6",
-        "height": "1",
-        "order": 3,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false"
-    },
-    {
         "id": "93540e1b7956b5e6",
         "type": "mqtt-broker",
         "name": "",
@@ -440,80 +427,6 @@
         ]
     },
     {
-        "id": "ui_battery",
-        "type": "ui-gauge",
-        "z": "flow_telemetry",
-        "name": "Đồng hồ dung lượng Pin",
-        "group": "group_battery",
-        "order": 1,
-        "value": "payload",
-        "valueType": "msg",
-        "width": 6,
-        "height": 4,
-        "gtype": "gauge-half",
-        "gstyle": "rounded",
-        "title": "Dung lượng Pin / Ắc-quy",
-        "alwaysShowTitle": false,
-        "units": "%",
-        "icon": "",
-        "prefix": "",
-        "suffix": "",
-        "segments": [
-            {
-                "from": "0",
-                "color": "#ca3838",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "30",
-                "color": "#e6e600",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "60",
-                "color": "#00b500",
-                "text": "",
-                "textType": "label"
-            }
-        ],
-        "min": 0,
-        "max": 100,
-        "sizeThickness": "",
-        "sizeGap": "",
-        "sizeKeyThickness": "",
-        "className": "",
-        "x": 360,
-        "y": 320,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "inject_battery_test",
-        "type": "inject",
-        "z": "flow_telemetry",
-        "name": "Test Pin 85%",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "",
-        "once": true,
-        "onceDelay": 1,
-        "payload": "85",
-        "payloadType": "num",
-        "x": 100,
-        "y": 320,
-        "wires": [
-            [
-                "ui_battery"
-            ]
-        ]
-    },
-    {
         "id": "110ece9bf5a0d794",
         "type": "link in",
         "z": "flow_telemetry",
@@ -661,7 +574,7 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 120,
+        "x": 460,
         "y": 200,
         "wires": [
             [
@@ -678,7 +591,7 @@
         "links": [
             "110ece9bf5a0d794"
         ],
-        "x": 335,
+        "x": 625,
         "y": 200,
         "wires": []
     }

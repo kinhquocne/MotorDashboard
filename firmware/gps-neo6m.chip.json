@@ -1,0 +1,11 @@
+{
+  "name": "gps-neo6m",
+  "author": "Nguyen Kinh Quoc",
+  "pins": [
+    "VCC",
+    "GND",
+    "RX",
+    "TX"
+  ],
+  "controls": []
+}
