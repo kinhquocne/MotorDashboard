@@ -3,43 +3,102 @@
   "author": "Anonymous maker",
   "editor": "wokwi",
   "parts": [
-    { "type": "wokwi-breadboard-half", "id": "bb1", "top": -214.2, "left": -198.8, "attrs": {} },
+    { "type": "wokwi-breadboard-half", "id": "bb1", "top": -223.8, "left": -198.8, "attrs": {} },
     { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -240, "left": -350.36, "attrs": {} },
     {
       "type": "wokwi-resistor",
       "id": "r1",
-      "top": -149.65,
-      "left": -153.6,
+      "top": -187.2,
+      "left": -173.35,
+      "rotate": 90,
       "attrs": { "value": "4700" }
     },
     {
       "type": "wokwi-ds18b20",
       "id": "temp1",
-      "top": -126.67,
-      "left": -112.88,
+      "top": -136.27,
+      "left": -160.88,
       "rotate": 180,
-      "attrs": { "temperature": "76.9" }
+      "attrs": { "temperature": "82" }
     },
-    { "type": "chip-gps-neo6m", "id": "chip1", "top": -258.18, "left": -52.8, "attrs": {} }
+    { "type": "chip-gps-neo6m", "id": "chip1", "top": -258.18, "left": -100.8, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -396.8,
+      "left": -186.4,
+      "attrs": { "pins": "i2c", "address": "0x27" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_page",
+      "top": -131.2,
+      "left": -121.6,
+      "rotate": 270,
+      "attrs": { "color": "blue", "label": "PAGE (18)" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_btn_page",
+      "top": -179,
+      "left": -116.05,
+      "rotate": 270,
+      "attrs": { "value": "10000" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_rpm",
+      "top": -131.2,
+      "left": -73.6,
+      "rotate": 270,
+      "attrs": { "color": "red", "label": "RPM (4)" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_btn_rpm",
+      "top": -179,
+      "left": -68.05,
+      "rotate": 270,
+      "attrs": { "value": "10000" }
+    }
   ],
   "connections": [
     [ "esp:TX", "$serialMonitor:RX", "", [] ],
     [ "esp:RX", "$serialMonitor:TX", "", [] ],
-    [ "esp:3V3", "bb1:tp.1", "red", [ "v-57.6", "h115.35", "v47.7" ] ],
-    [ "esp:GND.1", "bb1:tn.1", "black", [ "h-19.05", "v-163.2", "h124.8", "v38.5" ] ],
+    [ "esp:3V3", "bb1:tp.1", "red", [ "v-38.4", "h134.55", "v38.1" ] ],
+    [ "chip1:RX", "esp:17", "cyan", [ "h136.21", "v240", "h-364.8", "v-115.2" ] ],
+    [ "chip1:TX", "esp:16", "yellow", [ "h145.81", "v259.2", "h-384", "v-115.2" ] ],
+    [ "lcd1:VCC", "esp:5V", "red", [ "h-182.4", "v316.9" ] ],
+    [ "lcd1:SDA", "esp:21", "violet", [ "h-48", "v182.6" ] ],
+    [ "lcd1:SCL", "esp:22", "purple", [ "h-57.6", "v144.3" ] ],
     [ "bb1:tp.2", "bb1:3t.a", "red", [ "v0" ] ],
+    [ "bb1:tn.4", "bb1:5t.a", "black", [ "v0" ] ],
+    [ "esp:5", "bb1:4t.d", "green", [ "h48", "v-19.2" ] ],
+    [ "esp:GND.2", "bb1:tn.1", "black", [ "h28.8", "v9.6", "h56" ] ],
+    [ "esp:GND.1", "lcd1:GND", "black", [ "h-9.45", "v-86.4" ] ],
+    [ "bb1:tp.5", "chip1:VCC", "red", [ "v0" ] ],
+    [ "bb1:tp.11", "bb1:13t.a", "red", [ "h-8", "v38.7" ] ],
     [ "bb1:tp.6", "bb1:8t.a", "red", [ "v0" ] ],
-    [ "bb1:tn.8", "bb1:10t.a", "black", [ "v28.7", "h1.6" ] ],
-    [ "bb1:9t.d", "esp:5", "green", [ "h-28.8", "v28.8" ] ],
-    [ "chip1:GND", "bb1:tn.11", "black", [ "h0" ] ],
-    [ "chip1:VCC", "bb1:tp.12", "red", [ "h9.6", "v47.7" ] ],
-    [ "chip1:RX", "esp:17", "cyan", [ "h88.21", "v240", "h-374.4", "v-115.2" ] ],
-    [ "chip1:TX", "esp:16", "yellow", [ "h97.81", "v259.2", "h-393.6", "v-115.2" ] ],
-    [ "r1:1", "bb1:3t.c", "", [ "$bb" ] ],
-    [ "r1:2", "bb1:9t.c", "", [ "$bb" ] ],
-    [ "temp1:GND", "bb1:10t.e", "", [ "$bb" ] ],
-    [ "temp1:DQ", "bb1:9t.e", "", [ "$bb" ] ],
-    [ "temp1:VCC", "bb1:8t.e", "", [ "$bb" ] ]
+    [ "bb1:tn.5", "chip1:GND", "black", [ "v-0.1", "h11.2", "v-38.4" ] ],
+    [ "r1:1", "bb1:tp.3", "", [ "$bb" ] ],
+    [ "r1:2", "bb1:4t.c", "", [ "$bb" ] ],
+    [ "temp1:GND", "bb1:5t.e", "", [ "$bb" ] ],
+    [ "temp1:DQ", "bb1:4t.e", "", [ "$bb" ] ],
+    [ "temp1:VCC", "bb1:3t.e", "", [ "$bb" ] ],
+    [ "btn_page:1.l", "bb1:8b.j", "", [ "$bb" ] ],
+    [ "btn_page:2.l", "bb1:10b.j", "", [ "$bb" ] ],
+    [ "btn_page:1.r", "bb1:8t.e", "", [ "$bb" ] ],
+    [ "btn_page:2.r", "bb1:10t.e", "", [ "$bb" ] ],
+    [ "r_btn_page:1", "bb1:10t.d", "", [ "$bb" ] ],
+    [ "r_btn_page:2", "bb1:tn.8", "", [ "$bb" ] ],
+    [ "btn_rpm:1.l", "bb1:13b.j", "", [ "$bb" ] ],
+    [ "btn_rpm:2.l", "bb1:15b.j", "", [ "$bb" ] ],
+    [ "btn_rpm:1.r", "bb1:13t.e", "", [ "$bb" ] ],
+    [ "btn_rpm:2.r", "bb1:15t.e", "", [ "$bb" ] ],
+    [ "r_btn_rpm:1", "bb1:15t.d", "", [ "$bb" ] ],
+    [ "r_btn_rpm:2", "bb1:tn.12", "", [ "$bb" ] ],
+    [ "esp:18", "btn_page:2.l", "blue", [ "h38.4", "v124.8", "h124.8" ] ],
+    [ "esp:4", "btn_rpm:2.l", "orange", [ "h9.6", "v115.2", "h201.6" ] ]
   ],
   "dependencies": {}
 }

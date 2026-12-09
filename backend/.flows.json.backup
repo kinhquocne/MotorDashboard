@@ -172,15 +172,15 @@
         "id": "ui_speed",
         "type": "ui-gauge",
         "z": "flow_telemetry",
-        "name": "Đồng hồ tốc độ",
+        "name": "speed_kmh",
         "group": "group_speed",
         "order": 1,
         "value": "payload",
         "valueType": "msg",
         "width": 6,
-        "height": 4,
-        "gtype": "gauge-half",
-        "gstyle": "rounded",
+        "height": "7",
+        "gtype": "gauge-34",
+        "gstyle": "needle",
         "title": "Tốc độ",
         "alwaysShowTitle": false,
         "units": "km/h",
@@ -213,8 +213,8 @@
         "sizeGap": "",
         "sizeKeyThickness": "",
         "className": "",
-        "x": 320,
-        "y": 40,
+        "x": 330,
+        "y": 60,
         "wires": [
             []
         ]
@@ -227,7 +227,7 @@
         "order": 2,
         "width": 6,
         "height": 1,
-        "name": "Vị trí GPS",
+        "name": "coordinates ",
         "label": "Tọa độ GPS:",
         "format": "{{msg.payload}}",
         "layout": "row-left",
@@ -239,8 +239,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 300,
-        "y": 100,
+        "x": 330,
+        "y": 140,
         "wires": []
     },
     {
@@ -248,7 +248,7 @@
         "type": "ui-chart",
         "z": "flow_telemetry",
         "group": "group_temp",
-        "name": "Lịch sử nhiệt độ",
+        "name": "temperature",
         "label": "Nhiệt độ động cơ (°C)",
         "order": 1,
         "chartType": "line",
@@ -298,8 +298,8 @@
         "height": 6,
         "className": "",
         "interpolation": "linear",
-        "x": 400,
-        "y": 160,
+        "x": 330,
+        "y": 220,
         "wires": [
             []
         ]
@@ -312,7 +312,7 @@
         "order": 1,
         "width": 6,
         "height": 1,
-        "name": "Trạng thái nhớt",
+        "name": "odo",
         "label": "ODO System:",
         "format": "{{msg.payload}}",
         "layout": "row-left",
@@ -324,8 +324,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 340,
-        "y": 260,
+        "x": 310,
+        "y": 320,
         "wires": []
     },
     {
@@ -346,9 +346,7 @@
         "x": 120,
         "y": 40,
         "wires": [
-            [
-                "ui_speed"
-            ]
+            []
         ]
     },
     {
@@ -366,12 +364,10 @@
         "onceDelay": 1,
         "payload": "10.762622, 106.660172",
         "payloadType": "str",
-        "x": 120,
-        "y": 100,
+        "x": 100,
+        "y": 120,
         "wires": [
-            [
-                "ui_gps"
-            ]
+            []
         ]
     },
     {
@@ -395,8 +391,8 @@
         "topic": "Động cơ",
         "payload": "85",
         "payloadType": "num",
-        "x": 120,
-        "y": 160,
+        "x": 130,
+        "y": 200,
         "wires": [
             []
         ]
@@ -419,26 +415,72 @@
         "payload": "442044",
         "payloadType": "str",
         "x": 130,
-        "y": 260,
+        "y": 300,
         "wires": [
-            [
-                "ui_odo"
-            ]
+            []
         ]
     },
     {
         "id": "110ece9bf5a0d794",
         "type": "link in",
         "z": "flow_telemetry",
-        "name": "link in 1",
+        "name": "link in temperature",
         "links": [
             "09b78f7a6e731637"
         ],
-        "x": 195,
-        "y": 200,
+        "x": 205,
+        "y": 240,
         "wires": [
             [
                 "ui_temp_chart"
+            ]
+        ]
+    },
+    {
+        "id": "728ff8e7240712ff",
+        "type": "link in",
+        "z": "flow_telemetry",
+        "name": "link in speed_kmh",
+        "links": [
+            "4c42901760a9ba8f"
+        ],
+        "x": 195,
+        "y": 80,
+        "wires": [
+            [
+                "ui_speed"
+            ]
+        ]
+    },
+    {
+        "id": "63c838649a13f8a8",
+        "type": "link in",
+        "z": "flow_telemetry",
+        "name": "link in coordinates",
+        "links": [
+            "15bc0e5ce8f7eb8e"
+        ],
+        "x": 145,
+        "y": 160,
+        "wires": [
+            [
+                "ui_gps"
+            ]
+        ]
+    },
+    {
+        "id": "c49f7fe1757c3bf2",
+        "type": "link in",
+        "z": "flow_telemetry",
+        "name": "link in odo",
+        "links": [
+            "77b475c999c45b5f"
+        ],
+        "x": 205,
+        "y": 340,
+        "wires": [
+            [
+                "ui_odo"
             ]
         ]
     },
@@ -462,7 +504,9 @@
                 "5fa4e497ccc5fa5e",
                 "bd80cdb7cad16a62",
                 "2ff2dee7b5fd993b",
-                "19fec8e98e83db35"
+                "d62c2703cab28518",
+                "2a6f53ea1dc7718e",
+                "cf3e8a826a0943aa"
             ]
         ]
     },
@@ -553,7 +597,7 @@
         "id": "2ff2dee7b5fd993b",
         "type": "change",
         "z": "c98a3ccef41413ed",
-        "name": "",
+        "name": "temperature",
         "rules": [
             {
                 "t": "set",
@@ -566,7 +610,7 @@
                 "t": "set",
                 "p": "topic",
                 "pt": "msg",
-                "to": "Động cơ",
+                "to": "celsius degree",
                 "tot": "str"
             }
         ],
@@ -575,7 +619,7 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 460,
+        "x": 450,
         "y": 200,
         "wires": [
             [
@@ -587,7 +631,7 @@
         "id": "09b78f7a6e731637",
         "type": "link out",
         "z": "c98a3ccef41413ed",
-        "name": "link out 1",
+        "name": "link out temperature",
         "mode": "link",
         "links": [
             "110ece9bf5a0d794"
@@ -597,35 +641,130 @@
         "wires": []
     },
     {
-        "id": "19fec8e98e83db35",
-        "type": "json",
+        "id": "d62c2703cab28518",
+        "type": "change",
         "z": "c98a3ccef41413ed",
-        "name": "",
-        "property": "payload",
-        "action": "obj",
-        "pretty": false,
-        "x": 430,
+        "name": "speed_kmh",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.speed_kmh",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "kmh",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 450,
         "y": 280,
         "wires": [
             [
-                "3511a8ee6b777e26"
+                "4c42901760a9ba8f"
             ]
         ]
     },
     {
-        "id": "3511a8ee6b777e26",
-        "type": "debug",
+        "id": "4c42901760a9ba8f",
+        "type": "link out",
         "z": "c98a3ccef41413ed",
-        "name": "debug 1",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "false",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 600,
+        "name": "link out speed_kmh",
+        "mode": "link",
+        "links": [
+            "728ff8e7240712ff"
+        ],
+        "x": 625,
         "y": 280,
+        "wires": []
+    },
+    {
+        "id": "2a6f53ea1dc7718e",
+        "type": "change",
+        "z": "c98a3ccef41413ed",
+        "name": "odo",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.odo",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "km",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 430,
+        "y": 360,
+        "wires": [
+            [
+                "77b475c999c45b5f"
+            ]
+        ]
+    },
+    {
+        "id": "77b475c999c45b5f",
+        "type": "link out",
+        "z": "c98a3ccef41413ed",
+        "name": "link out odo",
+        "mode": "link",
+        "links": [
+            "c49f7fe1757c3bf2"
+        ],
+        "x": 625,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "cf3e8a826a0943aa",
+        "type": "function",
+        "z": "c98a3ccef41413ed",
+        "name": "coordinates",
+        "func": "msg.payload = `${msg.payload.lat}, ${msg.payload.lng}`;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 450,
+        "y": 440,
+        "wires": [
+            [
+                "15bc0e5ce8f7eb8e"
+            ]
+        ]
+    },
+    {
+        "id": "15bc0e5ce8f7eb8e",
+        "type": "link out",
+        "z": "c98a3ccef41413ed",
+        "name": "link out coordinates",
+        "mode": "link",
+        "links": [
+            "63c838649a13f8a8"
+        ],
+        "x": 625,
+        "y": 440,
         "wires": []
     }
 ]

@@ -8,3 +8,5 @@ DallasTemperature
 PubSubClient
 
 TinyGPSPlus
+
+LiquidCrystal I2C
